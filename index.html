@@ -203,6 +203,327 @@
             .whatsapp-button { bottom: 20px; left: 20px; width: 50px; height: 50px; }
         }
     </style>
+    <!--
+        Optional themes, selected with ?theme=<name> (coral / sky / blush / lilac).
+        Without the parameter, or with an unknown name, nothing below applies and
+        the default design above is used.
+    -->
+    <script>
+        (function () {
+            var themeFonts = {
+                coral: 'family=Assistant:wght@400;600;700;800&family=Gveret+Levin',
+                sky: 'family=Rubik:wght@300;400;500;700',
+                blush: 'family=Rubik:wght@400;500',
+                lilac: 'family=Heebo:wght@400;500;700;800'
+            };
+            var theme = (new URLSearchParams(location.search).get('theme') || '').toLowerCase();
+            if (!Object.prototype.hasOwnProperty.call(themeFonts, theme)) return;
+
+            document.documentElement.setAttribute('data-theme', theme);
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?' + themeFonts[theme] + '&display=swap';
+            document.head.appendChild(link);
+        })();
+    </script>
+    <style>
+        /* ---------- Shared by all optional themes ---------- */
+        html[data-theme] body {
+            font-family: var(--font), 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg1);
+        }
+        html[data-theme] section { padding: 80px 24px 110px; }
+        html[data-theme] .section1 { background: var(--bg1); color: var(--text); }
+        html[data-theme] .section2 { background: var(--bg2); color: var(--text); }
+        html[data-theme] .section3 { background: var(--bg3); color: var(--text); }
+        html[data-theme] .section4 { background: var(--bg4); color: var(--text); }
+        html[data-theme] .content { width: 100%; max-width: 1000px; }
+        html[data-theme] h1 { color: var(--heading); font-size: 2.8em; line-height: 1.3; }
+        html[data-theme] p { font-size: 1.3em; line-height: 1.8; margin-bottom: 22px; }
+        html[data-theme] .arrow-down svg { fill: var(--accent); opacity: 1; }
+
+        /* Specialties as a grid of cards */
+        html[data-theme] ul {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 0;
+            font-size: 1.25em;
+            line-height: 1.5;
+        }
+        html[data-theme] ul li { margin: 0; }
+        html[data-theme] ul li::before { color: var(--accent); opacity: 1; }
+        html[data-theme] ul strong { font-weight: 500; }
+
+        /* Contact details as a row of pills */
+        html[data-theme] .contact-info {
+            flex-flow: row wrap;
+            justify-content: center;
+        }
+        html[data-theme] .contact-item {
+            padding: 14px 30px;
+            border-radius: 40px;
+            font-size: 1.25em;
+            background: var(--pill-bg);
+            color: var(--pill-text);
+        }
+        html[data-theme] .contact-item svg { width: 26px; height: 26px; fill: var(--pill-icon); }
+
+        /* Introduction with the text beside the photo (sky, blush, lilac) */
+        @media (min-width: 901px) {
+            html[data-theme]:not([data-theme="coral"]) .section1 .content {
+                display: grid;
+                grid-template-columns: 1.5fr 1fr;
+                grid-template-rows: 1fr repeat(4, auto) 1fr;
+                column-gap: 70px;
+                max-width: 1120px;
+                text-align: right;
+            }
+            html[data-theme]:not([data-theme="coral"]) .section1 h1 { grid-area: 2 / 1; }
+            html[data-theme]:not([data-theme="coral"]) .section1 p:nth-of-type(1) { grid-area: 3 / 1; }
+            html[data-theme]:not([data-theme="coral"]) .section1 p:nth-of-type(2) { grid-area: 4 / 1; }
+            html[data-theme]:not([data-theme="coral"]) .section1 p:nth-of-type(3) { grid-area: 5 / 1; }
+            html[data-theme]:not([data-theme="coral"]) .profile-image {
+                grid-area: 1 / 2 / -1 / 3;
+                place-self: center;
+                margin: 0;
+                z-index: 1;
+            }
+            html[data-theme="blush"] .section1 .content::before,
+            html[data-theme="lilac"] .section1 .content::before {
+                content: "";
+                grid-area: 1 / 2 / -1 / 3;
+                place-self: center;
+            }
+        }
+
+        /* ---------- coral: white and light grey with a strong red ---------- */
+        html[data-theme="coral"] {
+            --font: 'Assistant';
+            --bg1: #FFFFFF;
+            --bg2: #F4F6F8;
+            --bg3: #FFFFFF;
+            --bg4: #F4F6F8;
+            --text: #1B1919;
+            --heading: #000000;
+            --accent: #D62F3A;
+            --pill-bg: #D62F3A;
+            --pill-text: #FFFFFF;
+            --pill-icon: #FFFFFF;
+        }
+        html[data-theme="coral"] h1 { font-weight: 800; }
+        html[data-theme="coral"] .section1 { border-top: 10px solid var(--accent); }
+        html[data-theme="coral"] .section1 .content { max-width: 820px; }
+        html[data-theme="coral"] .section1 p:first-of-type { color: var(--accent); font-weight: 700; }
+        html[data-theme="coral"] .profile-image {
+            border: 8px solid var(--accent);
+            border-radius: 50% 50% 50% 14px;
+        }
+        html[data-theme="coral"] ul { grid-template-columns: repeat(4, 1fr); }
+        html[data-theme="coral"] ul li {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 130px;
+            padding: 20px 14px;
+            text-align: center;
+            background: #FFFFFF;
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 2px 10px rgba(27, 25, 25, 0.07);
+        }
+        html[data-theme="coral"] ul li::before { content: none; }
+        html[data-theme="coral"] ul strong { color: var(--accent); font-weight: 700; }
+        html[data-theme="coral"] .section3 h1 {
+            font-family: 'Gveret Levin', var(--font), cursive;
+            font-weight: 400;
+            font-size: 3.2em;
+        }
+        html[data-theme="coral"] .section3 h1::before {
+            content: "”";
+            display: block;
+            height: 0.55em;
+            font: 800 2.6em/1 Georgia, serif;
+            color: #DCE0E4;
+        }
+
+        /* ---------- sky: bright blue, deep navy and pale blue ---------- */
+        html[data-theme="sky"] {
+            --font: 'Rubik';
+            --bg1: #FFFFFF;
+            --bg2: #30AADE;
+            --bg3: #022C3E;
+            --bg4: #EAF6FC;
+            --text: #2F3B41;
+            --heading: #022C3E;
+            --accent: #30AADE;
+            --pill-bg: #FFFFFF;
+            --pill-text: #022C3E;
+            --pill-icon: #30AADE;
+        }
+        html[data-theme="sky"] p { font-weight: 300; }
+        html[data-theme="sky"] .section1 { border-top: 14px solid var(--accent); }
+        html[data-theme="sky"] .section1 h1 { color: #1B82AF; }
+        html[data-theme="sky"] .profile-image {
+            width: 340px;
+            height: 370px;
+            border: 0;
+            border-radius: 56% 44% 38% 62% / 48% 56% 44% 52%;
+            box-shadow: -18px 18px 0 #EAF6FC;
+        }
+        html[data-theme="sky"] .section2 { color: #022C3E; }
+        html[data-theme="sky"] .section2 .arrow-down svg { fill: #022C3E; }
+        html[data-theme="sky"] ul li {
+            padding: 16px 58px 16px 24px;
+            background: #FFFFFF;
+            border-radius: 40px;
+        }
+        html[data-theme="sky"] ul li::before { content: "✿"; right: 24px; }
+        html[data-theme="sky"] .section3 { color: #EAF6FC; }
+        html[data-theme="sky"] .section3 h1 { color: #FFFFFF; font-weight: 500; }
+        html[data-theme="sky"] .section3 p:first-of-type { color: #7FCCF7; }
+        html[data-theme="sky"] .contact-item { box-shadow: 0 3px 8px rgba(2, 44, 62, 0.22); }
+
+        /* ---------- blush: warm cream and peach with maroon ---------- */
+        html[data-theme="blush"] {
+            --font: 'Rubik';
+            --bg1: linear-gradient(to left, #E1CBBD, #F9F1EA);
+            --bg2: #FAFAFA;
+            --bg3: #F6ECE4;
+            --bg4: #FAFAFA;
+            --text: #7B2D2B;
+            --heading: #7A0F0F;
+            --accent: #963634;
+            --pill-bg: #963634;
+            --pill-text: #FFFFFF;
+            --pill-icon: #FFFFFF;
+        }
+        html[data-theme="blush"] h1 { font-weight: 400; }
+        html[data-theme="blush"] p { letter-spacing: 0.01em; }
+        html[data-theme="blush"] .profile-image { border: 6px solid #FFFFFF; }
+        html[data-theme="blush"] .section1 .content::before {
+            width: 350px;
+            height: 480px;
+            border: 5px solid #D9B183;
+            border-bottom-width: 0;
+            border-radius: 175px 175px 0 0;
+            background: linear-gradient(#F3DFCF, rgba(243, 223, 207, 0));
+        }
+        html[data-theme="blush"] .section2 .content { max-width: 820px; }
+        html[data-theme="blush"] ul { gap: 0 60px; }
+        html[data-theme="blush"] ul li {
+            padding: 16px 30px 16px 0;
+            border-bottom: 1px solid #E5D3C5;
+        }
+        html[data-theme="blush"] ul li::before { content: "●"; font-size: 0.6em; top: 2.1em; line-height: 1; }
+        html[data-theme="blush"] ul strong { font-weight: 400; }
+        html[data-theme="blush"] .section3 h1 {
+            position: relative;
+            max-width: 820px;
+            margin: 20px auto 60px;
+            padding: 40px 70px;
+            font-size: 2.3em;
+            border: solid var(--accent);
+            border-width: 3px 0;
+            transform: rotate(-2deg);
+        }
+        html[data-theme="blush"] .section3 h1::before,
+        html[data-theme="blush"] .section3 h1::after {
+            position: absolute;
+            height: 0.5em;
+            font: 700 3.4em/1 Georgia, serif;
+            color: var(--accent);
+        }
+        html[data-theme="blush"] .section3 h1::before { content: "”"; right: 0; top: -0.22em; }
+        html[data-theme="blush"] .section3 h1::after { content: "“"; left: 0; bottom: -0.12em; }
+        html[data-theme="blush"] .contact-item {
+            border: 4px solid #FAFAFA;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        /* ---------- lilac: white and lilac with orchid pink ---------- */
+        html[data-theme="lilac"] {
+            --font: 'Heebo';
+            --bg1: #FFFFFF;
+            --bg2: #C2ADDC;
+            --bg3: #FFFFFF;
+            --bg4: #F6EEFA;
+            --text: #444444;
+            --heading: #444444;
+            --accent: #CB6BC1;
+            --pill-bg: #FFFFFF;
+            --pill-text: #444444;
+            --pill-icon: #CB6BC1;
+        }
+        html[data-theme="lilac"] h1 { font-weight: 800; }
+        html[data-theme="lilac"] .section1 h1,
+        html[data-theme="lilac"] .section4 h1 {
+            width: fit-content;
+            padding-bottom: 22px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cpath d='M2 11C90 3 250 1 398 5C270 6 130 9 6 15Z' fill='%2392C3FA'/%3E%3C/svg%3E") no-repeat bottom / 100% 16px;
+        }
+        html[data-theme="lilac"] .section4 h1 { margin-inline: auto; }
+        html[data-theme="lilac"] .profile-image {
+            width: 340px;
+            height: 450px;
+            border: 0;
+            border-radius: 170px 170px 8px 8px;
+        }
+        html[data-theme="lilac"] .section1 .content::before {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: #E3B5DF;
+            transform: translate(150px, -120px);
+        }
+        html[data-theme="lilac"] .section2 { border-top-left-radius: 220px; }
+        html[data-theme="lilac"] .section2 h1,
+        html[data-theme="lilac"] .section2 p { color: #332B40; }
+        html[data-theme="lilac"] .section2 .arrow-down svg { fill: #FFFFFF; }
+        html[data-theme="lilac"] ul li,
+        html[data-theme="lilac"] .contact-item {
+            background: #FFFFFF;
+            border: 1px solid var(--accent);
+            border-radius: 0 26px 0 26px;
+        }
+        html[data-theme="lilac"] ul li { padding: 16px 60px 16px 24px; }
+        html[data-theme="lilac"] ul li::before {
+            content: "✓";
+            right: 20px;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            margin-top: -12px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #FFFFFF;
+            font: 700 14px/24px sans-serif;
+            text-align: center;
+        }
+        html[data-theme="lilac"] .section3 h1 { font-size: 2.5em; font-weight: 700; }
+        html[data-theme="lilac"] .section3 p:first-of-type { color: #A2459A; }
+
+        /* ---------- Small screens ---------- */
+        @media (max-width: 900px) {
+            html[data-theme="coral"] ul { grid-template-columns: repeat(2, 1fr); }
+            html[data-theme="lilac"] .section1 h1 { margin-inline: auto; }
+        }
+        @media (max-width: 768px) {
+            html[data-theme] section { padding: 60px 20px 100px; }
+            html[data-theme] h1 { font-size: 2em; margin-bottom: 30px; }
+            html[data-theme] p { font-size: 1.15em; }
+            html[data-theme] ul { font-size: 1.1em; gap: 12px; }
+            html[data-theme]:not([data-theme="coral"]) ul { grid-template-columns: 1fr; }
+            html[data-theme] .contact-info { flex-direction: column; align-items: center; }
+            html[data-theme] .contact-item { width: 100%; max-width: 320px; }
+            html[data-theme="coral"] ul li { min-height: 100px; }
+            html[data-theme="coral"] .section3 h1 { font-size: 2.3em; }
+            html[data-theme="sky"] .profile-image { width: 230px; height: 250px; }
+            html[data-theme="blush"] .section3 h1 { padding: 34px 20px; font-size: 1.6em; }
+            html[data-theme="lilac"] .profile-image { width: 230px; height: 300px; }
+            html[data-theme="lilac"] .section2 { border-top-left-radius: 90px; }
+            html[data-theme="lilac"] .section3 h1 { font-size: 1.8em; }
+        }
+    </style>
 </head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G7WPLWGQHN"></script>
